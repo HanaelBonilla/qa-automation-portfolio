@@ -18,10 +18,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# The runner is pinned because Python 3.9 and the pinned Playwright version are not
+# available on Ubuntu 26.04, which "ubuntu-latest" now points to.
 jobs:
   test:
     name: Lint and test (Python ${{ matrix.python }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -60,7 +62,7 @@ jobs:
   performance:
     name: k6 smoke test
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.performance }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
