@@ -1,5 +1,7 @@
 # QA automation portfolio
 
+[![Tests](https://github.com/HanaelBonilla/qa-automation-portfolio/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/HanaelBonilla/qa-automation-portfolio/actions/workflows/tests.yml)
+
 A test automation framework in Python, Pytest and Playwright that checks a small orders and
 payments application at three layers: user interface, API and data. It aims to catch **wrong
 numbers**, not only broken screens.
