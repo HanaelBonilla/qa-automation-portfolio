@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New order | Demo shop</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav><a href="/">New order</a><a href="/reports">Daily sales</a></nav>
+  <h1>New order</h1>
+  <form id="order-form">
+    <label>Customer name <input name="customer" required maxlength="80"></label>
+    <table>
+      <thead><tr><th>Product</th><th class="money">Price</th><th>Stock</th><th>Quantity</th></tr></thead>
+      <tbody id="products"></tbody>
+    </table>
+    <button>Create order</button>
+  </form>
+  <p role="alert" id="error"></p>
+  <script type="module" src="/static/catalog.js"></script>
+</body>
+</html>

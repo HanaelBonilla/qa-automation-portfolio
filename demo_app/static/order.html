@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order | Demo shop</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav><a href="/">New order</a><a href="/reports">Daily sales</a></nav>
+  <h1>Order</h1>
+  <dl>
+    <dt>Customer</dt><dd data-testid="customer"></dd>
+    <dt>Status</dt><dd data-testid="status"></dd>
+  </dl>
+  <table aria-label="Order lines">
+    <thead><tr><th>Product</th><th>Quantity</th><th class="money">Unit price</th><th class="money">Line total</th></tr></thead>
+    <tbody id="lines"></tbody>
+  </table>
+  <dl>
+    <dt>Subtotal</dt><dd data-testid="subtotal"></dd>
+    <dt>Discount</dt><dd data-testid="discount"></dd>
+    <dt>Tax</dt><dd data-testid="tax"></dd>
+    <dt>Total</dt><dd data-testid="total"></dd>
+    <dt>Refunded</dt><dd data-testid="refunded"></dd>
+  </dl>
+  <form id="pay-form" hidden>
+    <label>Test card
+      <select name="card">
+        <option value="tok_approved">Approved card</option>
+        <option value="tok_declined">Declined card</option>
+      </select>
+    </label>
+    <button>Pay</button>
+  </form>
+  <form id="refund-form" hidden>
+    <label>Refund amount <input name="amount" type="number" min="0.01" step="0.01" required></label>
+    <button>Refund</button>
+  </form>
+  <p role="alert" id="error"></p>
+  <script type="module" src="/static/order.js"></script>
+</body>
+</html>

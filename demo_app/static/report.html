@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily sales | Demo shop</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav><a href="/">New order</a><a href="/reports">Daily sales</a></nav>
+  <h1>Daily sales</h1>
+  <button id="refresh">Refresh report</button>
+  <table aria-label="Daily sales">
+    <thead><tr><th>Date</th><th>Paid orders</th><th class="money">Gross</th><th class="money">Refunds</th><th class="money">Net</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p role="alert" id="error"></p>
+  <script type="module" src="/static/report.js"></script>
+</body>
+</html>
