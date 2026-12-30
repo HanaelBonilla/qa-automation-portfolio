@@ -1,0 +1,79 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      performance:
+        description: Also run the k6 smoke test
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint and test (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: constraints.txt
+      - name: Install
+        run: make setup PYTHON=python
+      - name: Install the system libraries Chromium needs
+        run: .venv/bin/python -m playwright install-deps chromium
+      - name: Lint
+        run: make lint
+      - name: Test
+        run: make test
+      - name: Upload HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-python-${{ matrix.python }}
+          path: reports/
+          if-no-files-found: ignore
+      - name: Upload traces and screenshots of failed UI tests
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: traces-python-${{ matrix.python }}
+          path: test-results/
+          if-no-files-found: ignore
+
+  performance:
+    name: k6 smoke test
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.performance }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: grafana/setup-k6-action@v1
+      - name: Install the application
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --quiet -r requirements.txt
+      - name: Start the application and run k6
+        run: |
+          make run &
+          curl --silent --fail --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:8000/health
+          make perf
