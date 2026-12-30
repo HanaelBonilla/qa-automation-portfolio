@@ -1,0 +1,18 @@
+# Direct dependencies. Versions of everything, including transitive packages, are
+# pinned in constraints.txt so that every install resolves to the same set.
+-c constraints.txt
+
+# Demo application
+fastapi
+uvicorn
+
+# Test framework
+httpx
+pytest
+pytest-html
+pytest-playwright
+pytest-xdist
+
+# Static checks
+ruff
+actionlint-py
